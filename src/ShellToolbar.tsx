@@ -19,6 +19,9 @@ export function ShellToolbar({
   return (
     <>
       <strong>Framework7: iOS | Android</strong>
+      <button type="button" onClick={() => update({ screen: HOME_SCREEN })}>
+        Home
+      </button>
       <label>
         Screen{' '}
         <select

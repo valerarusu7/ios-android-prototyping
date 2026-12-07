@@ -39,8 +39,24 @@ A prototype is a **flow**: named screens, each a stock Framework7 page with its 
    prototypes page and in the viewer picker.
 5. Run `pnpm check`.
 
-Sheets, popups, dialogs and in-page tabs inside a screen are just stock components. A tab bar
-where each tab keeps its own back stack (several Framework7 Views) isn't supported yet.
+Sheets, popups, dialogs and in-page tabs inside a screen are just stock components.
+
+### Tab bar apps (one navigation stack per tab)
+
+Use `defineTabbedFlow` instead of `defineFlow` and list the tabs (2 or more). Each tab is its own
+Framework7 View, so it keeps its own back stack: switching tabs never loses your place, and any
+screen can be pushed onto any tab. `src/examples/tabbed-app/` is the reference:
+
+```ts
+defineTabbedFlow('Shop', SHOP, { home: ..., search: ..., profile: ..., product: ... }, [
+  { root: 'home', label: 'Home', iconIos: 'f7:house_fill', iconMd: 'material:home' },
+  { root: 'search', label: 'Search', iconIos: 'f7:search', iconMd: 'material:search' },
+])
+```
+
+Opening a tabbed flow switches both phones to the tab layout. Tab switches and navigation inside
+each tab stay in sync. Leave it with the viewer's **Home** button or the Screen picker (a real tab
+app has no "back to catalog").
 
 ## Design tokens
 

@@ -3,6 +3,7 @@
 import { Block, BlockTitle, Button, List, ListItem, Navbar, Page } from 'framework7-react'
 import type { ReactNode } from 'react'
 import { type CatalogEntry, DEMOS, EXAMPLE_SCREENS, PROTOTYPE_SCREENS } from './catalog.ts'
+import { openInViewer } from './open-flow.ts'
 
 interface EntryListProps {
   readonly entries: readonly CatalogEntry[]
@@ -11,9 +12,18 @@ interface EntryListProps {
 function EntryList({ entries }: EntryListProps): ReactNode {
   return (
     <List strong inset dividersIos>
-      {entries.map((entry) => (
-        <ListItem key={entry.slug} link={`/${entry.slug}/`} title={entry.name} />
-      ))}
+      {entries.map((entry) =>
+        entry.opensTabbedApp === true ? (
+          <ListItem
+            key={entry.slug}
+            link="#"
+            title={entry.name}
+            onClick={() => openInViewer(entry.slug)}
+          />
+        ) : (
+          <ListItem key={entry.slug} link={`/${entry.slug}/`} title={entry.name} />
+        ),
+      )}
     </List>
   )
 }

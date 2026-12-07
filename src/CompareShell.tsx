@@ -1,5 +1,5 @@
 // Viewer: toolbar + two phones running the same Framework7 app (iOS theme | Material theme).
-import { type ReactNode, useRef, useState } from 'react'
+import { type ReactNode, useCallback, useRef, useState } from 'react'
 import { type DeviceSize, DeviceStage } from './DeviceStage.tsx'
 import type { Platform } from './platform.ts'
 import { ShellToolbar } from './ShellToolbar.tsx'
@@ -18,7 +18,10 @@ export function CompareShell(): ReactNode {
     sync: true,
   })
   const frames = useRef<PhoneFrames>({})
-  useNavigationRelay(settings.sync, frames)
+  const openScreen = useCallback((screen: string): void => {
+    setSettings((current) => ({ ...current, screen }))
+  }, [])
+  useNavigationRelay(settings.sync, frames, openScreen)
 
   const renderPhone =
     (platform: Platform) =>

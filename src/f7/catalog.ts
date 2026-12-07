@@ -4,16 +4,18 @@ import { EXAMPLE_FLOWS } from '../examples/registry.ts'
 import type { Flow } from '../flows/define-flow.ts'
 import { PROTOTYPES } from '../prototypes/registry.ts'
 
-/** A flow is listed by its first screen. */
-const flowEntry = (flow: Flow): CatalogEntry => ({
-  slug: flow.startUrl.slice(1, -1),
-  name: flow.name,
-})
+/** A single-stack flow is listed by its first screen; a tabbed flow by its key. */
+const flowEntry = (flow: Flow): CatalogEntry =>
+  flow.tabs.length > 0
+    ? { slug: flow.key, name: flow.name, opensTabbedApp: true }
+    : { slug: flow.startUrl.slice(1, -1), name: flow.name }
 
 export interface CatalogEntry {
   /** Route path without the surrounding slashes (also the viewer's `screen` value). */
   readonly slug: string
   readonly name: string
+  /** A tabbed flow: opened through the viewer, which switches both phones to the tab layout. */
+  readonly opensTabbedApp?: boolean
 }
 
 export const EXAMPLE_SCREENS: readonly CatalogEntry[] = EXAMPLE_FLOWS.map(flowEntry)

@@ -2,9 +2,7 @@
 // /<section>/<flow>/<screen>/, every official demo gets /<slug>/, and the few demos that link to
 // sub-routes get them wired the same way the Framework7 Kitchen Sink does.
 import type { Router } from 'framework7/types'
-import { EXAMPLE_FLOWS } from '../examples/registry.ts'
-import type { Flow } from '../flows/define-flow.ts'
-import { PROTOTYPES } from '../prototypes/registry.ts'
+import { ALL_FLOWS } from '../flows/all-flows.ts'
 import { ExamplesPage, HomePage, NotFoundPage, PrototypesPage } from './system-pages.tsx'
 
 type DemoLoader = () => Promise<unknown>
@@ -28,10 +26,9 @@ const slugs = Object.keys(demos)
   .map((path) => path.slice(DEMO_PREFIX.length, -DEMO_SUFFIX.length))
   .filter((slug) => !SUB_ROUTED_SLUGS.has(slug))
 
-const flowRoutes = (flows: readonly Flow[]): Router.RouteParameters[] =>
-  flows.flatMap((flow) =>
-    flow.screens.map((screen) => ({ path: screen.url, asyncComponent: screen.load })),
-  )
+const FLOW_ROUTES: Router.RouteParameters[] = ALL_FLOWS.flatMap((flow) =>
+  flow.screens.map((screen) => ({ path: screen.url, asyncComponent: screen.load })),
+)
 
 const ROUTABLE_TABS = ['tab1', 'tab2', 'tab3'] as const
 
@@ -66,9 +63,8 @@ const SUB_ROUTED: Router.RouteParameters[] = [
 export const routes: Router.RouteParameters[] = [
   { path: '/', component: HomePage },
   { path: '/prototypes/', component: PrototypesPage },
-  ...flowRoutes(PROTOTYPES),
   { path: '/examples/', component: ExamplesPage },
-  ...flowRoutes(EXAMPLE_FLOWS),
+  ...FLOW_ROUTES,
   ...SUB_ROUTED,
   ...slugs.map((slug) => ({ path: `/${slug}/`, asyncComponent: demo(slug) })),
   { path: '(.*)', component: NotFoundPage },

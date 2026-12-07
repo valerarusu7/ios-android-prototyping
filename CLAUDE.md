@@ -20,6 +20,7 @@ Same screen side by side as iOS and Android: Framework7 v9 + React 19 + Vite 8, 
   `outlineIos`/`outlineMd`, `insetIos`/`insetMd`; `theme.ios`/`theme.md` only when a whole pattern differs.
 - New prototype = a flow of screens in `src/prototypes/<name>/` (`paths.ts`, `flow.ts`, one `.tsx` per screen),
   added to `src/prototypes/registry.ts`. Copy `src/examples/account-settings/`; link only via `PATHS.url()`.
+  Tab bar app (one stack per tab): `defineTabbedFlow`, as in `src/examples/tabbed-app/`. No hand-made tab bars.
 - Examples (`src/examples/`, unmodified `src/f7/demos/`) are reference only. Custom UI: viewer only.
 
 ## Quality gate (no slop)
@@ -45,5 +46,4 @@ Same screen side by side as iOS and Android: Framework7 v9 + React 19 + Vite 8, 
 ## Checks
 
 - Each phone is an iframe (one F7 theme per document): `/?f7=ios|md&screen=<slug>&dark=0|1&tokens=0|1`.
-- Verify both phones in light and dark, the iframe consoles, and with the tokens toggle off.
-  This is a web approximation of native UI: say so when fidelity matters.
+- Verify both phones (light, dark, tokens off) and their consoles. It's a web approximation of native UI.
