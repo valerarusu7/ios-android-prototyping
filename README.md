@@ -1,6 +1,7 @@
 # iOS | Android side-by-side prototyping (Framework7 v9 + React + Vite)
 
 `pnpm install && pnpm dev`, then open http://localhost:5173/ (pnpm only; npm/yarn are not used).
+Requires **Node 24+**: pnpm refuses to run the scripts on an older Node (`devEngines` in `package.json`).
 
 - Two phones of the same size (393×852 logical) that scale to fit the window. The page never scrolls.
 - The left phone is the Framework7 **iOS** theme and the right phone is the **Material** (Android) theme.

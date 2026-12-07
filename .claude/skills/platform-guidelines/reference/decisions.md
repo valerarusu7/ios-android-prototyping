@@ -10,8 +10,9 @@ before you build.** The URL patterns are in [sources.md](sources.md):
 - **Top-level sections.** iOS uses a tab bar. It is for navigation only, never actions. Keep it
   visible, label every tab (SF Symbols-style icons), and avoid an overflow "More" tab (`HIG:tab-bars`).
   Android uses a navigation bar with 3–5 destinations, each with an icon and a label
-  (`M3:BottomNavigation`). Framework7: `<Toolbar tabbar icons bottom>` with `Link tabLink`, `iconIos`
-  and `iconMd`.
+  (`M3:BottomNavigation`). Framework7: make the prototype a tabbed flow with `defineTabbedFlow`
+  (`src/flows/define-flow.ts`, example `src/examples/tabbed-app/`): it renders the stock tab bar with
+  one navigation stack per tab. Never hand-build a tab bar (`Toolbar tabbar` + `tabLink`) on a page.
 - **Page header and back.** iOS uses the navigation bar, which the HIG now documents under Toolbars.
   Use the standard Back button and a short title. Keep items few and put the overflow in a More menu.
   Keep bar backgrounds and tinted controls to a minimum (`HIG:toolbars`). Android uses the app bar (M3 Expressive renamed it

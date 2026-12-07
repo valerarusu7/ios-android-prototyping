@@ -12,7 +12,6 @@ import {
   Page,
   Segmented,
   Toggle,
-  Toolbar,
 } from 'framework7-react'
 import { type ReactNode, useState } from 'react'
 import { ACCOUNT_SETTINGS } from './paths.ts'
@@ -69,11 +68,6 @@ export function Settings(): ReactNode {
           Sign out
         </Button>
       </Block>
-      <Toolbar bottom tabbar icons>
-        <Link tabLink tabLinkActive text="Home" iconIos="f7:house_fill" iconMd="material:home" />
-        <Link tabLink text="Search" iconIos="f7:search" iconMd="material:search" />
-        <Link tabLink text="Settings" iconIos="f7:gear_alt_fill" iconMd="material:settings" />
-      </Toolbar>
     </Page>
   )
 }
