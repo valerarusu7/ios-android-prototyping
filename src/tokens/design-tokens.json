@@ -1,0 +1,15 @@
+{
+  "$description": "Design system tokens (W3C Design Tokens / DTCG format: $type + $value). EMPTY until the design system tokens arrive. While empty, the prototype uses the platform defaults: Apple HIG (iOS) and Material 3 (Android). Only tokens that have a value are applied; every other value keeps the platform default. Optional platform.ios / platform.android groups override shared values for one platform.",
+  "brand": {},
+  "color": {
+    "light": {},
+    "dark": {}
+  },
+  "radius": {},
+  "font": {},
+  "size": {},
+  "platform": {
+    "ios": {},
+    "android": {}
+  }
+}

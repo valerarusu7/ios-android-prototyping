@@ -1,0 +1,143 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "files": {
+    "includes": [
+      "**",
+      "!**/node_modules",
+      "!**/dist",
+      "!.playwright-mcp",
+      // Claude Code skills are Markdown with YAML frontmatter, which Biome's Markdown formatter
+      // breaks (it treats the frontmatter fence as a thematic break).
+      "!.claude",
+      // Official Framework7 demos, vendored unmodified from the Framework7 MCP.
+      "!src/f7/demos"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "jsxQuoteStyle": "double",
+      "semicolons": "asNeeded",
+      "trailingCommas": "all",
+      "arrowParentheses": "always"
+    }
+  },
+  "assist": {
+    "actions": {
+      "source": { "organizeImports": "on" }
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "domains": {
+      "react": "all",
+      "project": "all",
+      "types": "all",
+      // `preset: all` would also switch on other frameworks' rules (e.g. React Native's
+      // "raw text outside <Text>", Jasmine's focused-test `fit()`), which misfire on React DOM code.
+      "astro": "none",
+      "convex": "none",
+      "drizzle": "none",
+      "next": "none",
+      "playwright": "none",
+      "qwik": "none",
+      "reactNative": "none",
+      "solid": "none",
+      "svelte": "none",
+      "tailwind": "none",
+      "tanstackQuery": "none",
+      "test": "none",
+      "turborepo": "none",
+      "vue": "none"
+    },
+    "rules": {
+      // Every stable rule is on; the exceptions below each say why.
+      "preset": "all",
+      "style": {
+        // Prototype screens hold literal UI copy on purpose (no i18n layer).
+        "noJsxLiterals": "off",
+        // Framework7's API is boolean shorthand props (`<List strong inset>`).
+        "noImplicitBoolean": "off",
+        // Ternaries are the idiomatic way to branch in JSX.
+        "noTernary": "off",
+        "useFilenamingConvention": {
+          "level": "error",
+          "options": { "filenameCases": ["PascalCase", "kebab-case"] }
+        }
+      },
+      "suspicious": {
+        // Solid.js rule: it bans `className`, which React requires.
+        "noReactSpecificProps": "off"
+      },
+      "performance": {
+        // Bans inline arrow handlers in JSX; with React that only forces useCallback noise.
+        "noJsxPropsBind": "off",
+        // Solid.js rule.
+        "useSolidForComponent": "off"
+      },
+      "nursery": {
+        "noFloatingPromises": "error",
+        "noMisusedPromises": "error",
+        "useAwaitThenable": "error",
+        "useExhaustiveSwitchCases": "error",
+        "useStrictBooleanExpressions": "error",
+        "useNullishCoalescing": "error",
+        // Every declared function needs a return type; inline callbacks (JSX handlers) are inferred.
+        "useExplicitReturnType": { "level": "error", "options": { "allowExpressions": true } },
+        "noUnsafeReturn": "error",
+        "noUnsafeTypeAssertion": "error",
+        "noUselessTypeAssertion": "error",
+        "noUselessTypeConversion": "error",
+        "noUnsafePlusOperands": "error",
+        "noMisusedSpread": "error",
+        "noMisleadingReturnType": "error",
+        "noRedundantTypeConstituents": "error",
+        "noDuplicateTypeConstituents": "error",
+        "noDuplicateIfBranches": "error",
+        "noConstantComparisons": "error",
+        "noObjectLiteralComparison": "error",
+        "noDynamicDelete": "error",
+        "noArrayDelete": "error",
+        "noSelfImport": "error",
+        "noNestedSwitch": "error",
+        "noMutableExports": "error",
+        "noDuplicateExports": "error",
+        "noImpliedEval": "error",
+        "noBaseToString": "error",
+        "noInvalidRemoveEventListener": "error",
+        "noReactDirectStateMutation": "error",
+        "noUselessSpread": "error"
+      }
+    }
+  },
+  "overrides": [
+    {
+      // Node CLI scripts run outside the browser bundle.
+      "includes": ["scripts/**"],
+      "linter": { "rules": { "correctness": { "noNodejsModules": "off" } } }
+    },
+    {
+      // Tool config files must use a default export.
+      "includes": ["vite.config.ts"],
+      "linter": { "rules": { "style": { "noDefaultExport": "off" } } }
+    },
+    {
+      // Viewer chrome (outside the phones) needs computed inline sizes for fit-to-window scaling.
+      // Phone screens stay banned from inline styles.
+      "includes": ["src/DeviceStage.tsx"],
+      "linter": { "rules": { "style": { "noInlineStyles": "off" } } }
+    },
+    {
+      // The phone iframes are this app's own same-origin pages and need scripts + same-origin
+      // access, so a sandbox attribute would add no isolation.
+      "includes": ["src/CompareShell.tsx"],
+      "linter": { "rules": { "security": { "useIframeSandbox": "off" } } }
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# Supply-chain safety: refuse package versions published less than 24 hours ago (minutes).
+minimumReleaseAge: 1440
