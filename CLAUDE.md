@@ -29,7 +29,7 @@ Same screen side by side as iOS and Android: Framework7 v9 + React 19 + Vite 8, 
   severity, `tsc -b`, knip (no unused files/exports/deps), `vite build` (warnings fail).
 - Fix the code, not the gate: no `biome-ignore`, `@ts-expect-error`, `as` casts (except `as const`), `!`,
   `any`, or rule changes in `biome.jsonc`/`tsconfig` without asking first. `pnpm fix` formats.
-- Dependencies: `pnpm add`; versions under 24h old are refused (`pnpm-workspace.yaml`). Don't bypass it.
+- **No new libraries without the user's approval**, and only if stock Framework7/React can't do it. Then `pnpm add` (don't bypass the 24h release-age policy).
 
 ## MCP servers
 
