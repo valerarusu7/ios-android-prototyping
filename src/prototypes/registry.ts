@@ -1,16 +1,10 @@
 // Working prototypes, listed on the phone's "Working prototypes" page and in the viewer picker.
-// Each prototype lives in its own folder here and is built only from stock framework7-react
-// components. Register it with a lazy loader so the viewer never bundles Framework7:
-//
-//   { slug: 'checkout', name: 'Checkout', load: () => import('./checkout/Checkout.tsx').then((m) => m.Checkout) }
-//
-// It is then served at /prototypes/<slug>/.
+// Each prototype is a flow of screens in its own folder, built only from stock framework7-react
+// components. Copy the structure of src/examples/account-settings/:
+//   paths.ts  -> flowPaths('prototypes', '<slug>', ['first-screen', 'next-screen', ...])
+//   flow.ts   -> defineFlow('<Name>', PATHS, { 'first-screen': () => import(...).then((m) => m.X), ... })
+//   *.tsx     -> one page component per screen; link with PATHS.url('next-screen')
+// then add the flow below.
+import type { Flow } from '../flows/define-flow.ts'
 
-interface PrototypeEntry {
-  readonly slug: string
-  readonly name: string
-  /** Resolves to the prototype's page component (a named export, not a default export). */
-  readonly load: () => Promise<unknown>
-}
-
-export const PROTOTYPES: readonly PrototypeEntry[] = []
+export const PROTOTYPES: readonly Flow[] = []

@@ -1,9 +1,10 @@
-// Router config for the phone app. Prototypes live under /prototypes/<slug>/, every official demo
-// gets /<slug>/, and the few demos that link to sub-routes get them wired the same way the
-// Framework7 Kitchen Sink does.
+// Router config for the phone app. Flow screens (working prototypes and example flows) live at
+// /<section>/<flow>/<screen>/, every official demo gets /<slug>/, and the few demos that link to
+// sub-routes get them wired the same way the Framework7 Kitchen Sink does.
 import type { Router } from 'framework7/types'
+import { EXAMPLE_FLOWS } from '../examples/registry.ts'
+import type { Flow } from '../flows/define-flow.ts'
 import { PROTOTYPES } from '../prototypes/registry.ts'
-import { FormScreen, SettingsScreen } from './example-screens.tsx'
 import { ExamplesPage, HomePage, NotFoundPage, PrototypesPage } from './system-pages.tsx'
 
 type DemoLoader = () => Promise<unknown>
@@ -26,6 +27,11 @@ const SUB_ROUTED_SLUGS = new Set(['master-detail-master', 'master-detail-detail'
 const slugs = Object.keys(demos)
   .map((path) => path.slice(DEMO_PREFIX.length, -DEMO_SUFFIX.length))
   .filter((slug) => !SUB_ROUTED_SLUGS.has(slug))
+
+const flowRoutes = (flows: readonly Flow[]): Router.RouteParameters[] =>
+  flows.flatMap((flow) =>
+    flow.screens.map((screen) => ({ path: screen.url, asyncComponent: screen.load })),
+  )
 
 const ROUTABLE_TABS = ['tab1', 'tab2', 'tab3'] as const
 
@@ -60,13 +66,9 @@ const SUB_ROUTED: Router.RouteParameters[] = [
 export const routes: Router.RouteParameters[] = [
   { path: '/', component: HomePage },
   { path: '/prototypes/', component: PrototypesPage },
-  ...PROTOTYPES.map((prototype) => ({
-    path: `/prototypes/${prototype.slug}/`,
-    asyncComponent: prototype.load,
-  })),
+  ...flowRoutes(PROTOTYPES),
   { path: '/examples/', component: ExamplesPage },
-  { path: '/example-settings/', component: SettingsScreen },
-  { path: '/example-form/', component: FormScreen },
+  ...flowRoutes(EXAMPLE_FLOWS),
   ...SUB_ROUTED,
   ...slugs.map((slug) => ({ path: `/${slug}/`, asyncComponent: demo(slug) })),
   { path: '(.*)', component: NotFoundPage },

@@ -7,7 +7,7 @@
   Both run the same app from the same code.
 - **Sync navigation**: navigating in one phone, forward or back, does the same in the other.
 - Home has two buttons: **Working prototypes** (`/prototypes/`, empty for now) and **Examples**
-  (`/examples/`: example screens plus all official Framework7 component demos). The viewer's screen picker lists everything.
+  (`/examples/`: example flows plus all official Framework7 component demos). The viewer's screen picker lists everything.
 
 ## Layout
 
@@ -22,14 +22,25 @@
 | `src/CompareShell.tsx`, `ShellToolbar.tsx`, `DeviceStage.tsx`, `shell-settings.ts`, `use-navigation-relay.ts` | Viewer only: toolbar, phone frames, relay                                                 |
 | `src/tokens/`                                                                                                 | Design tokens (`design-tokens.json`) and their mapping to Framework7 (`f7-theme.ts`)      |
 
-## Adding a working prototype
+## Adding a working prototype (multi-screen)
 
-1. Create `src/prototypes/<name>/<Name>.tsx` with a named-export page component, built only from
-   stock `framework7-react` components.
-2. Register it in `src/prototypes/registry.ts`:
-   `{ slug: '<name>', name: '<Title>', load: () => import('./<name>/<Name>.tsx').then((m) => m.<Name>) }`.
-   It then appears on the Working prototypes page and in the viewer picker, at `/prototypes/<name>/`.
-3. Run `pnpm check`.
+A prototype is a **flow**: named screens, each a stock Framework7 page with its own URL
+(`/prototypes/<flow>/<screen>/`). Back, swipe-back and the iOS/Android navigation sync work as usual.
+`src/examples/account-settings/` is the reference to copy.
+
+1. `src/prototypes/<flow>/paths.ts` declares the screens; the first one is where the flow starts:
+   `export const CHECKOUT = flowPaths('prototypes', 'checkout', ['cart', 'payment', 'done'])`
+2. One `.tsx` per screen with a named-export page component, built from stock `framework7-react`
+   components. Link between screens with the typed paths: `<Button href={CHECKOUT.url('payment')}>`.
+   A misspelled screen is a type error.
+3. `src/prototypes/<flow>/flow.ts` gives each screen a lazy loader (a missing screen is a type error):
+   `defineFlow('Checkout', CHECKOUT, { cart: () => import('./Cart.tsx').then((m) => m.Cart), ... })`
+4. Add the flow to `PROTOTYPES` in `src/prototypes/registry.ts`. It then appears on the Working
+   prototypes page and in the viewer picker.
+5. Run `pnpm check`.
+
+Sheets, popups, dialogs and in-page tabs inside a screen are just stock components. A tab bar
+where each tab keeps its own back stack (several Framework7 Views) isn't supported yet.
 
 ## Design tokens
 

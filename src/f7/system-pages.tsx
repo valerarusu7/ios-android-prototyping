@@ -53,7 +53,7 @@ export function ExamplesPage(): ReactNode {
   return (
     <Page>
       <Navbar title="Examples" backLink />
-      <BlockTitle>Example screens</BlockTitle>
+      <BlockTitle>Example flows</BlockTitle>
       <EntryList entries={EXAMPLE_SCREENS} />
       <BlockTitle>Framework7 components</BlockTitle>
       <EntryList entries={DEMOS} />

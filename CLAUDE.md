@@ -18,8 +18,9 @@ Same screen side by side as iOS and Android: Framework7 v9 + React 19 + Vite 8, 
   never create a custom component, wrapper, inline style or custom CSS without the user's agreement.
 - Write each screen once. Platform differences: `iconIos`/`iconMd`, `dividersIos`/`dividersMd`,
   `outlineIos`/`outlineMd`, `insetIos`/`insetMd`; `theme.ios`/`theme.md` only when a whole pattern differs.
-- New prototype: `src/prototypes/<name>/`, registered in `src/prototypes/registry.ts` (lazy `load`).
-- Examples (`src/f7/example-screens.tsx`, unmodified `src/f7/demos/`) are reference only. Custom UI: viewer only.
+- New prototype = a flow of screens in `src/prototypes/<name>/` (`paths.ts`, `flow.ts`, one `.tsx` per screen),
+  added to `src/prototypes/registry.ts`. Copy `src/examples/account-settings/`; link only via `PATHS.url()`.
+- Examples (`src/examples/`, unmodified `src/f7/demos/`) are reference only. Custom UI: viewer only.
 
 ## Quality gate (no slop)
 

@@ -1,5 +1,4 @@
-// Example screens (reference only): each is written ONCE and Framework7 renders it as iOS or
-// Material. Stock framework7-react components and props only (see CLAUDE.md).
+// "Account settings" example, screen 1 of 2. Stock framework7-react components only.
 import {
   Block,
   BlockTitle,
@@ -7,7 +6,6 @@ import {
   f7,
   Link,
   List,
-  ListInput,
   ListItem,
   Navbar,
   NavRight,
@@ -17,12 +15,11 @@ import {
   Toolbar,
 } from 'framework7-react'
 import { type ReactNode, useState } from 'react'
+import { ACCOUNT_SETTINGS } from './paths.ts'
 
 type SettingsTab = 'all' | 'favorites' | 'recent'
 
-const TOAST_DURATION_MS = 1500
-
-export function SettingsScreen(): ReactNode {
+export function Settings(): ReactNode {
   const [wifi, setWifi] = useState<boolean>(true)
   const [tab, setTab] = useState<SettingsTab>('all')
   return (
@@ -55,7 +52,11 @@ export function SettingsScreen(): ReactNode {
       </List>
       <BlockTitle>Account</BlockTitle>
       <List strong inset dividers>
-        <ListItem link title="Profile" footer="Name, email, photo" />
+        <ListItem
+          link={ACCOUNT_SETTINGS.url('edit-profile')}
+          title="Profile"
+          footer="Name, email, photo"
+        />
         <ListItem link title="Notifications" badge="3" badgeColor="red" />
       </List>
       <Block>
@@ -73,32 +74,6 @@ export function SettingsScreen(): ReactNode {
         <Link tabLink text="Search" iconIos="f7:search" iconMd="material:search" />
         <Link tabLink text="Settings" iconIos="f7:gear_alt_fill" iconMd="material:settings" />
       </Toolbar>
-    </Page>
-  )
-}
-
-export function FormScreen(): ReactNode {
-  return (
-    <Page>
-      <Navbar title="New contact" backLink />
-      <List strong inset dividersIos outlineMd>
-        <ListInput label="Name" type="text" placeholder="Your name" clearButton />
-        <ListInput label="Email" type="email" placeholder="you@example.com" clearButton />
-        <ListInput label="Birthday" type="date" />
-        <ListInput label="Notes" type="textarea" placeholder="Anything else" resizable />
-      </List>
-      <Block className="grid grid-cols-2 grid-gap">
-        <Button outline round>
-          Cancel
-        </Button>
-        <Button
-          fill
-          round
-          onClick={() => f7.toast.create({ text: 'Saved', closeTimeout: TOAST_DURATION_MS }).open()}
-        >
-          Save
-        </Button>
-      </Block>
     </Page>
   )
 }

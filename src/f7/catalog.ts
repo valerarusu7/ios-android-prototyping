@@ -1,21 +1,24 @@
-// Screens listed in the viewer picker and on the phone's Examples / Working prototypes pages.
+// Entries listed in the viewer picker and on the phone's Examples / Working prototypes pages.
 // DEMOS comes from the Framework7 MCP (`list-demos`, framework: react).
+import { EXAMPLE_FLOWS } from '../examples/registry.ts'
+import type { Flow } from '../flows/define-flow.ts'
 import { PROTOTYPES } from '../prototypes/registry.ts'
 
+/** A flow is listed by its first screen. */
+const flowEntry = (flow: Flow): CatalogEntry => ({
+  slug: flow.startUrl.slice(1, -1),
+  name: flow.name,
+})
+
 export interface CatalogEntry {
+  /** Route path without the surrounding slashes (also the viewer's `screen` value). */
   readonly slug: string
   readonly name: string
 }
 
-export const EXAMPLE_SCREENS: readonly CatalogEntry[] = [
-  { slug: 'example-settings', name: 'Settings' },
-  { slug: 'example-form', name: 'Form' },
-]
+export const EXAMPLE_SCREENS: readonly CatalogEntry[] = EXAMPLE_FLOWS.map(flowEntry)
 
-export const PROTOTYPE_SCREENS: readonly CatalogEntry[] = PROTOTYPES.map((prototype) => ({
-  slug: `prototypes/${prototype.slug}`,
-  name: prototype.name,
-}))
+export const PROTOTYPE_SCREENS: readonly CatalogEntry[] = PROTOTYPES.map(flowEntry)
 
 export const DEMOS: readonly CatalogEntry[] = [
   { slug: 'accordion', name: 'Accordion' },
